@@ -13,3 +13,35 @@ Servir como projeto-base da disciplina: ao longo do semestre, evoluir de um repo
 ## Status do projeto
 
 Em desenvolvimento. O **Módulo 1** entrega a estrutura inicial do repositório e a documentação; ainda não há funcionalidades implementadas.
+
+## Tecnologias utilizadas
+
+Neste módulo:
+
+- **Git** — controle de versão
+- **GitHub** — hospedagem do repositório e Pull Requests
+- **Markdown** — documentação
+- **Conventional Commits** — padrão das mensagens de commit
+- **Licença MIT**
+
+Previstas para os próximos módulos (ainda não implementadas): Node.js, banco de dados e frontend.
+
+## Estrutura do projeto
+
+```
+biblio-tech/
+├── docs/
+│   └── convencao-de-commits.md
+├── .gitignore
+├── LICENSE
+└── README.md
+```
+
+| Item | Descrição |
+|---|---|
+| `docs/` | Documentação do projeto |
+| `.gitignore` | Arquivos e pastas que o Git deve ignorar (padrão Node.js) |
+| `LICENSE` | Licença MIT |
+| `README.md` | Este arquivo |
+
+Pastas como `src/` e `tests/` serão adicionadas nos próximos módulos, quando houver código.
