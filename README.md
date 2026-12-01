@@ -31,7 +31,8 @@ Previstas para os próximos módulos (ainda não implementadas): Node.js, banco 
 ```
 biblio-tech/
 ├── docs/
-│   └── convencao-de-commits.md
+│   ├── convencao-de-commits.md
+│   └── entidades.md
 ├── .gitignore
 ├── LICENSE
 └── README.md
@@ -67,6 +68,12 @@ Em seguida, leia a documentação na pasta `docs/`. Nos próximos módulos esta 
 ## Convenção de commits
 
 Este projeto usa Conventional Commits. O guia completo está em [docs/convencao-de-commits.md](docs/convencao-de-commits.md).
+
+## Entidades do sistema
+
+Entidades previstas para as próximas etapas (ainda sem implementação):
+
+- **Autores** — pessoas responsáveis pelas obras do acervo. Detalhes em [docs/entidades.md](docs/entidades.md).
 
 ## Licença
 
