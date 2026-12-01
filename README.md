@@ -45,3 +45,36 @@ biblio-tech/
 | `README.md` | Este arquivo |
 
 Pastas como `src/` e `tests/` serão adicionadas nos próximos módulos, quando houver código.
+
+## Como utilizar
+
+Nesta fase o projeto não possui código executável nem dependências, portanto **não há instalação** a fazer. Para obter e explorar o repositório:
+
+```bash
+git clone https://github.com/Luendell-Carlos/biblio-tech.git
+cd biblio-tech
+```
+
+Em seguida, leia a documentação na pasta `docs/`. Nos próximos módulos esta seção será atualizada com os passos de instalação e execução da API, do banco de dados e do frontend.
+
+### Fluxo de contribuição
+
+1. Crie uma branch a partir da `main`: `git checkout -b feature/nome-da-mudanca`
+2. Faça commits seguindo a [convenção de commits](docs/convencao-de-commits.md).
+3. Envie a branch (`git push -u origin feature/nome-da-mudanca`) e abra um Pull Request para a `main`.
+4. Revise as próprias alterações, faça o merge e apague a branch.
+
+## Convenção de commits
+
+Este projeto usa Conventional Commits. O guia completo está em [docs/convencao-de-commits.md](docs/convencao-de-commits.md).
+
+## Licença
+
+Distribuído sob a licença MIT. Consulte o arquivo [LICENSE](LICENSE) para mais informações.
+
+## Autor
+
+- **Nome:** Luendell
+- **Curso:** Bacharelado em Sistemas de Informação — UNIAVAN
+- **GitHub:** [@Luendell-Carlos](https://github.com/Luendell-Carlos)
+- **E-mail:** Carlosluendell@g[D[D[D[D[D[D[D[D[D[D[D[D[D[D[D[c[C[C[C[C[C[C[C[C[C[C[Ccarlosluendell@gmail.com
