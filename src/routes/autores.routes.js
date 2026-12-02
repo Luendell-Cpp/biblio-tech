@@ -1,7 +1,11 @@
 // src/routes/autores.routes.js
 const express = require("express");
 const { autores, proximoId } = require("../data/autores.data");
-const { AutorCreateSchema, AutorReplaceSchema } = require("../schemas/autores.schema");
+const {
+  AutorCreateSchema,
+  AutorReplaceSchema,
+  AutorPatchSchema,
+} = require("../schemas/autores.schema");
 
 const router = express.Router();
 
@@ -46,6 +50,20 @@ router.put("/:id", (req, res) => {
     return res.status(422).json({ erro: "Dados inválidos", detalhes: parsed.error.issues });
   }
   autores[idx] = { id, ...parsed.data };
+  res.json(autores[idx]);
+});
+
+// PATCH /autores/:id → atualiza só os campos enviados
+router.patch("/:id", (req, res) => {
+  const id = Number(req.params.id);
+  const idx = autores.findIndex(a => a.id === id);
+  if (idx === -1) return res.status(404).json({ erro: "Autor não encontrado" });
+
+  const parsed = AutorPatchSchema.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(422).json({ erro: "Dados inválidos", detalhes: parsed.error.issues });
+  }
+  autores[idx] = { ...autores[idx], ...parsed.data };
   res.json(autores[idx]);
 });
 
