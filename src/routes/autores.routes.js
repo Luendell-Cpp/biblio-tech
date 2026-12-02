@@ -1,7 +1,7 @@
 // src/routes/autores.routes.js
 const express = require("express");
 const { autores, proximoId } = require("../data/autores.data");
-const { AutorCreateSchema } = require("../schemas/autores.schema");
+const { AutorCreateSchema, AutorReplaceSchema } = require("../schemas/autores.schema");
 
 const router = express.Router();
 
@@ -33,6 +33,20 @@ router.post("/", (req, res) => {
   const novo = { id: proximoId(), ...parsed.data };
   autores.push(novo);
   res.status(201).json(novo);
+});
+
+// PUT /autores/:id → substitui o autor inteiro (todos os campos obrigatórios)
+router.put("/:id", (req, res) => {
+  const id = Number(req.params.id);
+  const idx = autores.findIndex(a => a.id === id);
+  if (idx === -1) return res.status(404).json({ erro: "Autor não encontrado" });
+
+  const parsed = AutorReplaceSchema.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(422).json({ erro: "Dados inválidos", detalhes: parsed.error.issues });
+  }
+  autores[idx] = { id, ...parsed.data };
+  res.json(autores[idx]);
 });
 
 module.exports = router;
