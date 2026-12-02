@@ -1,0 +1,11 @@
+{
+  "name": "biblio-tech",
+  "version": "0.1.0",
+  "description": "API REST para gestão de biblioteca universitária — UNIAVAN",
+  "type": "commonjs",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "node --watch src/app.js"
+  }
+}
