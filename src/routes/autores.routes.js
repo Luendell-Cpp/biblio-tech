@@ -67,4 +67,14 @@ router.patch("/:id", (req, res) => {
   res.json(autores[idx]);
 });
 
+// DELETE /autores/:id → 204 sem conteúdo
+router.delete("/:id", (req, res) => {
+  const id = Number(req.params.id);
+  const idx = autores.findIndex(a => a.id === id);
+  if (idx === -1) return res.status(404).json({ erro: "Autor não encontrado" });
+
+  autores.splice(idx, 1);
+  res.status(204).send();
+});
+
 module.exports = router;
