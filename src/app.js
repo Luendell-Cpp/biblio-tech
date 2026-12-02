@@ -6,6 +6,7 @@ const cors = require("cors");
 const morgan = require("morgan");
 
 const livrosRouter = require("./routes/livros.routes");
+const autoresRouter = require("./routes/autores.routes");
 const { erroHandler } = require("./middlewares/erros");
 
 const app = express();
@@ -20,12 +21,13 @@ app.get("/", (req, res) => {
   res.json({
     nome: "BiblioTech API",
     versao: "0.1.0",
-    docs: "/livros",
+    docs: "/livros, /autores",
   });
 });
 
 // Rotas de recursos
 app.use("/livros", livrosRouter);
+app.use("/autores", autoresRouter);
 
 // 404 genérico
 app.use((req, res) => {
