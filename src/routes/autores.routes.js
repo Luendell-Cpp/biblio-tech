@@ -1,6 +1,7 @@
 // src/routes/autores.routes.js
 const express = require("express");
-const { autores } = require("../data/autores.data");
+const { autores, proximoId } = require("../data/autores.data");
+const { AutorCreateSchema } = require("../schemas/autores.schema");
 
 const router = express.Router();
 
@@ -21,6 +22,17 @@ router.get("/:id", (req, res) => {
   const autor = autores.find(a => a.id === id);
   if (!autor) return res.status(404).json({ erro: "Autor não encontrado" });
   res.json(autor);
+});
+
+// POST /autores → valida, cria e devolve 201 com o novo autor
+router.post("/", (req, res) => {
+  const parsed = AutorCreateSchema.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(422).json({ erro: "Dados inválidos", detalhes: parsed.error.issues });
+  }
+  const novo = { id: proximoId(), ...parsed.data };
+  autores.push(novo);
+  res.status(201).json(novo);
 });
 
 module.exports = router;
